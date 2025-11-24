@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stegers Engineering & Architecture | Structural Precision</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;600;700&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* =========================================
+           1. VARIABLES & RESET
+           ========================================= */
+        :root {
+            --primary-color: #0F2537; /* Deep Engineering Blue */
+            --secondary-color: #3E5F76; /* Steel Blue */
+            --accent-color: #D64933; /* Construction Orange (Accent) */
+            --bg-light: #F4F6F8;
+            --bg-white: #FFFFFF;
+            --text-dark: #1A1A1A;
+            --text-grey: #555555;
+            --border-light: #E0E0E0;
+            --font-head: 'Space Grotesk', sans-serif;
+            --font-body: 'Archivo', sans-serif;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text-dark);
+            background-color: var(--bg-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: var(--font-head);
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--primary-color);
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+            color: var(--text-grey);
+            font-size: 1.05rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+            height: auto;
+        }
+
+        /* =========================================
+           2. UTILITIES & LAYOUT
+           ========================================= */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-padding {
+            padding: 100px 0;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .section-header {
+            margin-bottom: 60px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            display: block;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 18px 40px;
+            font-family: var(--font-head);
+            text-transform: uppercase;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: var(--bg-white);
+        }
+
+        .btn-primary:hover {
+            background-color: #b03520;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--bg-white);
+            color: var(--bg-white);
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background: var(--bg-white);
+            color: var(--primary-color);
+        }
+
+        /* =========================================
+           3. HEADER & NAV
+           ========================================= */
+        header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 90px;
+        }
+
+        .logo {
+            font-family: var(--font-head);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--bg-white);
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: var(--accent-color);
+        }
+
+        nav ul {
+            display: flex;
+            gap: 40px;
+        }
+
+        nav a {
+            color: var(--bg-white);
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            opacity: 0.9;
+        }
+
+        nav a:hover {
+            opacity: 1;
+            color: var(--accent-color);
+        }
+
+        /* =========================================
+           4. HERO SECTION
+           ========================================= */
+        .hero {
+            height: 100vh;
+            min-height: 600px;
+            background: linear-gradient(rgba(15, 37, 55, 0.8), rgba(15, 37, 55, 0.7)), url('https://images.unsplash.com/photo-1487958449943-2429e8be8625?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero-content {
+            color: var(--bg-white);
+            max-width: 900px;
+        }
+
+        .hero h1 {
+            color: var(--bg-white);
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 25px;
+        }
+
+        .hero p {
+            color: #d0d0d0;
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            max-width: 700px;
+            border-left: 4px solid var(--accent-color);
+            padding-left: 20px;
+        }
+
+        /* =========================================
+           5. ABOUT US (Identity)
+           ========================================= */
+        .about {
+            background-color: var(--bg-white);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            border-radius: 4px;
+            box-shadow: 20px 20px 0 var(--bg-light);
+        }
+
+        /* =========================================
+           6. SERVICES (Capabilities)
+           ========================================= */
+        .services {
+            background-color: var(--bg-light);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--bg-white);
+            padding: 40px;
+            border-bottom: 3px solid transparent;
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            border-bottom-color: var(--accent-color);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 25px;
+            display: block;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        /* =========================================
+           7. ADVANTAGES (Why Us - Block 4)
+           ========================================= */
+        .advantages {
+            padding: var(--section-padding);
+        }
+
+        .adv-container {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .adv-image-col {
+            flex: 1;
+            min-width: 400px;
+            background: url('https://images.unsplash.com/photo-1581094794329-cd119277db59?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80') center/cover;
+            min-height: 600px;
+        }
+
+        .adv-content-col {
+            flex: 1;
+            min-width: 400px;
+            padding: 80px 60px;
+            background-color: var(--primary-color);
+            color: var(--bg-white);
+        }
+
+        .adv-content-col h2 {
+            color: var(--bg-white);
+            margin-bottom: 50px;
+        }
+
+        .adv-item {
+            margin-bottom: 40px;
+            padding-left: 20px;
+            border-left: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .adv-item h3 {
+            color: var(--accent-color);
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .adv-item p {
+            color: #cccccc;
+            margin-bottom: 0;
+            font-size: 0.95rem;
+        }
+
+        /* =========================================
+           8. PROCESS (Workflow - Block 5)
+           ========================================= */
+        .process {
+            background-color: var(--bg-white);
+        }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .step {
+            position: relative;
+        }
+
+        .step-number {
+            font-family: var(--font-head);
+            font-size: 4rem;
+            color: rgba(15, 37, 55, 0.1);
+            font-weight: 700;
+            position: absolute;
+            top: -30px;
+            left: 0;
+            z-index: 1;
+        }
+
+        .step-content {
+            position: relative;
+            z-index: 2;
+            padding-top: 20px;
+        }
+
+        .step h3 {
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+        }
+
+        /* =========================================
+           9. CONTACT FORM & INFO
+           ========================================= */
+        .contact {
+            background-color: var(--bg-light);
+            position: relative;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 60px;
+            background: var(--bg-white);
+            padding: 60px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.05);
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .form-group {
+            flex: 1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--primary-color);
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid var(--border-light);
+            background-color: #FAFAFA;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        input:focus, textarea:focus {
+            border-color: var(--secondary-color);
+            background-color: var(--bg-white);
+        }
+
+        textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        .contact-info-box {
+            background-color: var(--primary-color);
+            color: var(--bg-white);
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .info-item {
+            margin-bottom: 30px;
+        }
+
+        .info-item h4 {
+            color: var(--accent-color);
+            font-size: 1rem;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .info-item p {
+            color: #ddd;
+            font-size: 1rem;
+            margin: 0;
+        }
+
+        /* =========================================
+           FOOTER
+           ========================================= */
+        footer {
+            background-color: #081622;
+            color: #666;
+            text-align: center;
+            padding: 40px 0;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        footer p {
+            margin: 0;
+            color: #666;
+        }
+
+        /* =========================================
+           RESPONSIVE
+           ========================================= */
+        @media (max-width: 992px) {
+            .hero h1 { font-size: 3rem; }
+            .about-grid, .adv-container, .contact-grid { grid-template-columns: 1fr; }
+            .process-steps { grid-template-columns: 1fr; gap: 60px; }
+            .adv-image-col { min-height: 300px; order: -1; }
+            .nav-wrapper { flex-direction: column; height: auto; padding: 20px 0; }
+            nav ul { gap: 20px; flex-wrap: wrap; justify-content: center; margin-top: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-wrapper">
+            <div class="logo">STEGERS <span>ENG & ARCH</span></div>
+            <nav>
+                <ul>
+                    <li><a href="#about">The Firm</a></li>
+                    <li><a href="#services">Expertise</a></li>
+                    <li><a href="#advantages">Why Us</a></li>
+                    <li><a href="#process">Process</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Harmonizing Structure <br>With Architectural Vision</h1>
+            <p>Stegers Engineering and Architecture LTDA delivers integrated design solutions in Sao Bernardo do Campo. We bridge the gap between rigorous engineering physics and innovative architectural form.</p>
+            <a href="#contact" class="btn btn-primary">Request a Consultation</a>
+        </div>
+    </section>
+
+    <section id="about" class="section-padding about">
+        <div class="container about-grid">
+            <div class="about-text">
+                <span class="section-subtitle">Corporate Profile</span>
+                <h2 class="section-title">The Foundation of Excellence</h2>
+                <p>Stegers Engineering and Architecture LTDA is a multidisciplinary firm rooted in the industrial heart of Sao Paulo. Under the technical leadership of Tulio Marcos da Silva, we have established a reputation for tackling complex projects where structural integrity must seamlessly support aesthetic ambition.</p>
+                <p>We do not view architecture and engineering as separate disciplines, but as a unified workflow. Our team consists of specialized professionals who understand the nuances of Brazilian building codes, material science, and spatial dynamics.</p>
+                <p>From commercial high-rises to specialized industrial facilities, our goal remains constant: to deliver environments that are safe, sustainable, and visually commanding. We pride ourselves on precision, transparency, and a deep commitment to the urban fabric of Sao Bernardo do Campo.</p>
+                <p>Whether optimizing an existing structure or designing from the ground up, Stegers brings a level of calculation and creativity that defines modern construction.</p>
+            </div>
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Architecture and Engineering Blueprint">
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="section-padding services">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Our Capabilities</span>
+                <h2 class="section-title">Integrated Solutions</h2>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <span class="service-icon">&#9879;</span> <h3>Structural Engineering</h3>
+                    <p>We provide comprehensive structural analysis and design for concrete, steel, and timber structures. Our engineering team focuses on load optimization and seismic stability, ensuring that every building stands the test of time and usage. We handle calculations from foundations to roof trusses.</p>
+                </div>
+
+                <div class="service-card">
+                    <span class="service-icon">&#9998;</span> <h3>Architectural Design</h3>
+                    <p>Our architectural division creates functional, human-centric spaces that elevate productivity and well-being. We move beyond simple drafting to create holistic master plans, interior layouts, and façade designs that reflect the client's corporate identity and operational needs.</p>
+                </div>
+
+                <div class="service-card">
+                    <span class="service-icon">&#9881;</span> <h3>Technical Consulting & BIM</h3>
+                    <p>We utilize advanced Building Information Modeling (BIM) to visualize projects before construction begins, reducing errors and costs. Our consultancy also covers retrofitting analysis, feasibility studies for new developments in Sao Paulo, and technical audits of existing facilities.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="advantages" class="advantages">
+        <div class="adv-container">
+            <div class="adv-image-col"></div> <div class="adv-content-col">
+                <span class="section-subtitle">Why Choose Stegers</span>
+                <h2>Engineering Trust</h2>
+                
+                <div class="adv-item">
+                    <h3>Regulatory Mastery</h3>
+                    <p>Navigating the zoning laws and construction regulations of Sao Bernardo do Campo requires local expertise. We ensure every project is fully compliant, expediting approvals and avoiding costly legal delays.</p>
+                </div>
+
+                <div class="adv-item">
+                    <h3>Synchronized Workflow</h3>
+                    <p>By housing architects and engineers under one roof, we eliminate the friction often found between design and build teams. This results in faster turnaround times and a unified vision for the final structure.</p>
+                </div>
+
+                <div class="adv-item">
+                    <h3>Sustainable Innovation</h3>
+                    <p>We are committed to modern engineering practices that reduce environmental impact. From energy-efficient structural envelopes to material waste reduction, we design for the future.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="process" class="section-padding process">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">How We Work</span>
+                <h2 class="section-title">From Concept to Concrete</h2>
+            </div>
+
+            <div class="process-steps">
+                <div class="step">
+                    <div class="step-number">01</div>
+                    <div class="step-content">
+                        <h3>Feasibility & Schematic Design</h3>
+                        <p>We begin by analyzing the site conditions and client requirements. Our team produces initial sketches and feasibility reports to define the project's scope, budget, and architectural direction.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">02</div>
+                    <div class="step-content">
+                        <h3>Design Development & Calculation</h3>
+                        <p>This is the technical core. Architects refine the visuals while engineers perform rigorous load calculations. We produce detailed technical drawings and 3D models ready for construction permits.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">03</div>
+                    <div class="step-content">
+                        <h3>Execution Oversight</h3>
+                        <p>Design is nothing without proper execution. We provide technical supervision during the construction phase, ensuring that the builders adhere strictly to the engineering specifications and architectural intent.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section-padding contact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Get In Touch</span>
+                <h2 class="section-title">Start Your Project</h2>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-form-wrapper">
+                    <form action="#" method="POST">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>First Name</label>
+                                <input type="text" placeholder="Your Name" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Company</label>
+                                <input type="text" placeholder="Your Company">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" placeholder="email@domain.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Project Details</label>
+                            <textarea placeholder="Describe your project, location, and requirements..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Submit Inquiry</button>
+                    </form>
+                </div>
+
+                <div class="contact-info-box">
+                    <div class="info-item">
+                        <h4>Headquarters</h4>
+                        <p>SAO BERNARDO DO CAMPO<br>SAO PAULO, Brazil</p>
+                    </div>
+                    
+                    <div class="info-item">
+                        <h4>Electronic Mail</h4>
+                        <p>info@stegersengineeringarchitecture.info</p>
+                    </div>
+
+                    <div class="info-item">
+                        <h4>Principal</h4>
+                        <p>Tulio Marcos da Silva</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Stegers Engineering and Architecture LTDA. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
